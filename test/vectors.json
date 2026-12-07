@@ -1,4 +1,9 @@
 [
+  {"name":"read room temperature", "kind":"request", "hex":"01 39", "valid":true},
+  {"name":"write 65 F", "kind":"request", "hex":"02 39 41 00", "valid":true},
+  {"name":"room temperature reply", "kind":"read", "hex":"80 39 48 00", "valid":true, "raw":72},
+  {"name":"room temperature change", "kind":"notification", "hex":"81 39 46 00", "valid":true, "raw":70},
+  {"name":"truncated room temperature", "kind":"write", "hex":"80 39 48", "valid":false},
   {"name":"speed write 26.3", "kind":"request", "hex":"02 06 07 01", "valid":true},
   {"name":"speed reply 26.3", "kind":"read", "hex":"80 06 07 01", "valid":true, "raw":263},
   {"name":"signed incline -5.5", "kind":"read", "hex":"80 02 c9 ff", "valid":true, "raw":-55},

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "service_uuid": "77776277-7877-7774-4466-896665500000",
   "characteristic_uuid": "77776277-7877-7774-4466-896665500001",
   "operations": {
@@ -67,7 +67,8 @@
     "ota_chunk": 1,
     "ota_finish": 2,
     "ota_abort": 3,
-    "secure_notification": 129
+    "secure_notification": 129,
+    "cap_room_temperature": 16
   },
   "transport_notes": [
     "Requests are [operation, command ID, payload]. Responses/notifications are [status, command ID, payload]. All multi-byte integers are little-endian; signed integers use two's complement.",
@@ -1688,7 +1689,7 @@
       "name": "capabilities",
       "legacy_name": "BLE_capabilities",
       "legacy_format": "CustomCapabilities",
-      "description": "Public protocol capabilities. Version byte and LE32 bits. Bit 0 makes WiFi password write-only. Bit 1 requires secure settings and firmware streaming. Bit 2 permits 2048-byte DirCon OTA chunks. Bit 3 permits a four-chunk BLE OTA window when Write Without Response is available.",
+      "description": "Public protocol capabilities. Version byte and LE32 bits. Bit 0 makes WiFi password write-only. Bit 1 requires secure settings and firmware streaming. Bit 2 permits 2048-byte DirCon OTA chunks. Bit 3 permits a four-chunk BLE OTA window when Write Without Response is available. Bit 4 supports the room temperature setting.",
       "status": "active",
       "read_request": "empty",
       "read_response": "capabilities",
@@ -1700,7 +1701,7 @@
       "unit": null,
       "snapshot_key": null,
       "sensitive": false,
-      "notes": "Public protocol capabilities. Version byte and LE32 bits. Bit 0 makes WiFi password write-only. Bit 1 requires secure settings and firmware streaming. Bit 2 permits 2048-byte DirCon OTA chunks. Bit 3 permits a four-chunk BLE OTA window when Write Without Response is available.",
+      "notes": "Public protocol capabilities. Version byte and LE32 bits. Bit 0 makes WiFi password write-only. Bit 1 requires secure settings and firmware streaming. Bit 2 permits 2048-byte DirCon OTA chunks. Bit 3 permits a four-chunk BLE OTA window when Write Without Response is available. Bit 4 supports the room temperature setting.",
       "app": null
     },
     {
@@ -1742,6 +1743,37 @@
       "sensitive": false,
       "notes": "Authenticated application image stream. Begin carries size LE32 and binary SHA256, chunk carries offset LE32 and bytes, finish and abort have no fields. Reply carries the operation and next offset LE32. Capability bit 2 (0x04) permits the authenticated DirCon transfer owner to send up to 2048 image bytes in one unfragmented encrypted chunk after BEGIN succeeds. BLE, other commands and replies keep the existing record limits. Capability bit 3 (0x08) permits up to four single-value BLE OTA chunks in flight using Write Without Response, each with its own authenticated next-offset acknowledgement.",
       "app": null
+    },
+    {
+      "id": 57,
+      "name": "roomTemperatureF",
+      "legacy_name": "BLE_roomTemperatureF",
+      "legacy_format": "CustomUnsigned16",
+      "description": "Room temperature in whole degrees Fahrenheit",
+      "status": "active",
+      "read_request": "empty",
+      "read_response": "u16",
+      "write_request": "u16",
+      "write_response": "u16",
+      "notification": "u16",
+      "write_completion": "response",
+      "scale": 1,
+      "unit": "°F",
+      "snapshot_key": "roomTemperatureF",
+      "sensitive": false,
+      "notes": "Accepts 32 through 110 °F. Defaults to 72 °F. Save with 02 18. The power table reference stays at 110 °F.",
+      "app": {
+        "vName": "BLE_roomTemperatureF",
+        "isSetting": true,
+        "settingType": "basic",
+        "type": "int",
+        "humanReadableName": "Room Temperature (°F)",
+        "min": 32,
+        "max": 110,
+        "textDescription": "Air temperature in the room where you ride. SmartSpin2k uses it to estimate flywheel temperature and adjust power-table readings.",
+        "defaultData": "72",
+        "order": 50
+      }
     }
   ]
 }

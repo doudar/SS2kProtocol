@@ -325,7 +325,7 @@ void main() {
   final added = clone();
   final newCommand = Map<String, dynamic>.from(added['commands'][2]);
   newCommand.addAll({
-    'id': 57,
+    'id': 0xfe,
     'name': 'exampleNewCommand',
     'legacy_name': 'BLE_exampleNewCommand',
     'app': null,

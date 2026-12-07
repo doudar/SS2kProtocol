@@ -61,6 +61,7 @@
 #define BLE_capabilities SS2K_ID_CAPABILITIES
 #define BLE_forgetPeer SS2K_ID_FORGET_PEER
 #define BLE_firmwareStream SS2K_ID_FIRMWARE_STREAM
+#define BLE_roomTemperatureF SS2K_ID_ROOM_TEMPERATURE_F
 #define CUSTOM_CAPABILITIES_VERSION SS2K_CAPABILITIES_VERSION
 #define CUSTOM_CAPABILITY_PASSWORD_WRITE_ONLY SS2K_CAP_PASSWORD_WRITE_ONLY
 static inline uint32_t customCharacteristicCapabilities(void) { return SS2K_CAP_PASSWORD_WRITE_ONLY | SS2K_CAP_SECURE_SETTINGS; }
@@ -120,6 +121,7 @@ static inline CustomCharacteristicValueFormat customCharacteristicValueFormat(ui
     case 54: return CustomCapabilities;
     case 55: return CustomAction;
     case 56: return CustomFirmwareStream;
+    case 57: return CustomUnsigned16;
     default: return CustomUnknown;
   }
 }
